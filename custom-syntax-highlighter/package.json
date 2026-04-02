@@ -1,0 +1,102 @@
+{
+  "name": "custom-syntax-highlighter",
+  "displayName": "Custom Syntax Highlighter",
+  "description": "Override syntax highlighting for specific words with custom colors",
+  "version": "1.0.0",
+  "publisher": "custom",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Custom Syntax Highlighter",
+      "properties": {
+        "customSyntaxHighlighter.wordColorMappings": {
+          "type": "object",
+          "default": {
+            "function": "#ff9933",
+            "control": "#ff6b6b",
+            "debug": "#4ecdc4",
+            "var": "#95e1d3"
+          },
+          "description": "Map of words to their custom colors (e.g., {\"function\": \"#ff9933\"})",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "customSyntaxHighlighter.caseSensitive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether word matching should be case-sensitive"
+        },
+        "customSyntaxHighlighter.matchWholeWord": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to match whole words only (vs partial matches)"
+        },
+        "customSyntaxHighlighter.fontWeight": {
+          "type": "string",
+          "default": "bold",
+          "enum": [
+            "normal",
+            "bold",
+            "100",
+            "200",
+            "300",
+            "400",
+            "500",
+            "600",
+            "700",
+            "800",
+            "900"
+          ],
+          "description": "Font weight for highlighted words"
+        },
+        "customSyntaxHighlighter.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable custom syntax highlighting"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "customSyntaxHighlighter.addWord",
+        "title": "Custom Highlighter: Add Word"
+      },
+      {
+        "command": "customSyntaxHighlighter.removeWord",
+        "title": "Custom Highlighter: Remove Word"
+      },
+      {
+        "command": "customSyntaxHighlighter.toggleEnabled",
+        "title": "Custom Highlighter: Toggle Enable/Disable"
+      },
+      {
+        "command": "customSyntaxHighlighter.refresh",
+        "title": "Custom Highlighter: Refresh Highlighting"
+      },
+      {
+        "command": "customSyntaxHighlighter.listWords",
+        "title": "Custom Highlighter: List All Words"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "16.x",
+    "eslint": "^8.41.0"
+  }
+}
